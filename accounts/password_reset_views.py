@@ -7,7 +7,6 @@ from .utils import normalize_phone, hash_password_sha256
 
 
 class ForgotPasswordView(View):
-    """Первый шаг восстановления пароля - ввод email/телефона"""
     def get(self, request):
         return render(request, 'accounts/forgot_password.html', {'form': ForgotPasswordForm()})
 
@@ -29,7 +28,6 @@ class ForgotPasswordView(View):
             messages.error(request, 'Пользователь с такими данными не найден', extra_tags='forgot_password_page')
             return render(request, 'accounts/forgot_password.html', {'form': form})
         
-        # Сохраняем user_id в сессии для следующего шага
         request.session['password_reset_user_id'] = user.user_id
         return redirect('reset_password')
 
